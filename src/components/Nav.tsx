@@ -1,16 +1,17 @@
-"use client"
-import Link from "next/link"
 import type React from "react"
 
-import { usePathname } from "next/navigation"
 import { useState, useRef, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { cases } from "../_data/cases"
+import type { CardProps } from "./Card"
 
-export default function Nav() {
+interface NavProps {
+  pathname: string
+  cases: CardProps[]
+}
+
+export default function Nav({ pathname, cases }: NavProps) {
   const [isMenuOpen, setMenuOpen] = useState(false)
   const [isDropdownOpen, setDropdownOpen] = useState(false)
-  const pathname = usePathname()
   const dropdownRef = useRef<HTMLLIElement>(null)
 
   // Controlar el scroll del body cuando el menú está abierto
@@ -120,14 +121,14 @@ export default function Nav() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <Link
+                  <a
                     href="/"
                     onClick={() => setMenuOpen(false)}
                     className={`text-neutral-50 text-3xl md:text-4xl hover:opacity-70 transition-opacity ${pathname === "/" ? "underline" : ""
                       }`}
                   >
                     INICIO
-                  </Link>
+                  </a>
                 </motion.li>
 
                 {/* Dropdown CASOS */}
@@ -186,7 +187,7 @@ export default function Nav() {
                                   </div>
                                 ) : (
                                   // Caso activo
-                                  <Link
+                                  <a
                                     href={caseItem.slug}
                                     onClick={() => setMenuOpen(false)}
                                     className={`text-neutral-50 text-lg hover:opacity-70 transition-opacity flex items-center gap-2 ${isActive ? "font-medium" : ""
@@ -196,7 +197,7 @@ export default function Nav() {
                                     <span className={`truncate ${isActive ? "underline underline-offset-4" : ""}`}>
                                       {caseItem.title}
                                     </span>
-                                  </Link>
+                                  </a>
                                 )}
                               </li>
                             )
@@ -213,14 +214,14 @@ export default function Nav() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.2, delay: 0.2 }}
                 >
-                  <Link
+                  <a
                     href="/contacto"
                     onClick={() => setMenuOpen(false)}
                     className={`text-neutral-50 text-3xl md:text-4xl hover:opacity-70 transition-opacity ${pathname === "/contacto" ? "underline" : ""
                       }`}
                   >
                     CONTACTO
-                  </Link>
+                  </a>
                 </motion.li>
               </motion.ul>
             </motion.div>

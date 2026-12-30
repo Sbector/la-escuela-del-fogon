@@ -1,0 +1,24 @@
+---
+import Layout from "../layouts/Layout.astro"
+import Card from "../components/Card"
+import UnderConstructionBanner from "../components/UnderConstructionBanner"
+import { getCases } from "../lib/cases"
+
+const cases = await getCases()
+---
+
+<Layout
+  title="LA ESCUELA DEL FOGÓN | Inicio"
+  description="Explora nuestros casos de estudio sobre fogones tradicionales y técnicas culinarias"
+>
+  <div class="flex flex-col w-screen h-[calc(100dvh-4rem)] px-0 overflow-hidden">
+    {/* Contenido principal */}
+    <main class="snap-y snap-mandatory overflow-scroll h-screen no-scrollbar">
+      {/* Tarjetas */}
+      {cases.map((item) => <Card client:load {...item} />)}
+    </main>
+
+    {/* Banner de construcción */}
+    <UnderConstructionBanner client:load message="Sitio en desarrollo" />
+  </div>
+</Layout>

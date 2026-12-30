@@ -1,0 +1,63 @@
+---
+import { ClientRouter } from "astro:transitions"
+import Header from "../components/Header.astro"
+import Nav from "../components/Nav"
+import { getCases } from "../lib/cases"
+import azeretUrl from "../assets/fonts/azeret-mono-latin.woff2?url"
+import xanhUrl from "../assets/fonts/xanh-mono-latin.woff2?url"
+import "../styles/fonts.css"
+import "../styles/globals.css"
+
+const SITE_NAME = "LA ESCUELA DEL FOGÓN"
+const SITE_DESCRIPTION = "Archivo que documenta las protestas a través de la cocina en América"
+
+interface Props {
+  title?: string
+  description?: string
+  noindex?: boolean
+}
+
+const { title = SITE_NAME, description = SITE_DESCRIPTION, noindex = false } = Astro.props
+
+const cases = await getCases()
+// Al construir, la ruta llega como "/contacto.html"; el menú espera "/contacto"
+const pathname = Astro.url.pathname.replace(/(index)?\.html$/, "").replace(/(.)\/$/, "$1")
+---
+
+<!doctype html>
+<html
+  lang="es"
+  class="font-azeret bg-neutral-50 overflow-y-auto no-scrollbar"
+  transition:animate="none"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={xanhUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={azeretUrl} as="font" type="font/woff2" crossorigin />
+    {noindex && <meta name="robots" content="noindex" />}
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta
+      name="keywords"
+      content="fogón, cocina tradicional, anafre, técnicas culinarias, gastronomía mexicana"
+    />
+    <meta property="og:title" content={SITE_NAME} />
+    <meta property="og:description" content={SITE_DESCRIPTION} />
+    <meta property="og:url" content="https://laescueladelfogon.com" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={SITE_NAME} />
+    <meta name="twitter:description" content={SITE_DESCRIPTION} />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16" />
+    {/* Cambia de página sin recargar, para que el menú se cierre con su animación */}
+    <ClientRouter />
+  </head>
+  <body class="pt-16">
+    <Header />
+    <Nav client:load transition:persist="nav" pathname={pathname} cases={cases} />
+    <slot />
+  </body>
+</html>

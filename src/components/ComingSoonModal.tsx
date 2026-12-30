@@ -1,12 +1,3 @@
-"use client"
-
-import { Xanh_Mono } from 'next/font/google'
-
-const xanhMono = Xanh_Mono({
-  subsets: ["latin"],
-  weight: "400",
-})
-
 interface ComingSoonModalProps {
   isOpen: boolean
   onClose: () => void
@@ -26,7 +17,7 @@ export default function ComingSoonModal({ isOpen, onClose, projectTitle }: Comin
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex justify-between items-center mb-4">
-          <h3 className={`${xanhMono.className} text-neutral-50 text-xl uppercase`}>Contenido en desarrollo</h3>
+          <h3 className={`font-xanh text-neutral-50 text-xl uppercase`}>Contenido en desarrollo</h3>
           <button
             onClick={onClose}
             className="text-neutral-50 hover:text-neutral-300"

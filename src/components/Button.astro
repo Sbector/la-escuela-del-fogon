@@ -1,0 +1,17 @@
+---
+interface Props {
+  href: string
+  class?: string
+  target?: string
+}
+
+const { href, class: className = "", target } = Astro.props
+---
+
+<a
+  href={href}
+  target={target}
+  class={`inline-block px-8 py-3 border border-neutral-900 hover:bg-neutral-900 hover:text-neutral-50 transition-colors uppercase text-sm tracking-wider ${className}`}
+>
+  <button><slot /></button>
+</a>

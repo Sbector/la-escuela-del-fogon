@@ -1,12 +1,4 @@
-"use client"
-
 import { useState, useEffect } from "react"
-import { Xanh_Mono } from "next/font/google"
-
-const xanhMono = Xanh_Mono({
-  subsets: ["latin"],
-  weight: "400",
-})
 
 interface UnderConstructionBannerProps {
   message?: string
@@ -37,7 +29,7 @@ export default function UnderConstructionBanner({
     <div className="fixed bottom-4 left-1/2 transform -translate-x-1/2 z-40">
       <div
         className={`
-          ${xanhMono.className}
+          font-xanh
           flex items-center gap-3 px-4 py-2
           bg-neutral-900 text-neutral-50
           border border-neutral-50

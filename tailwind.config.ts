@@ -3,10 +3,17 @@ import plugin from 'tailwindcss/plugin' // ✅ IMPORTANTE
 
 const config: Config = {
   content: [
-    './pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './_components/**/*.{js,ts,jsx,tsx,mdx}',
-    './app/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/**/*.{astro,ts,tsx,md}',
   ],
+  theme: {
+    extend: {
+      fontFamily: {
+        // Las dos fuentes se declaran en src/styles/fonts.css
+        azeret: ['"Azeret Mono"', '"Azeret Mono Fallback"'],
+        xanh: ['"Xanh Mono"', '"Xanh Mono Fallback"'],
+      },
+    },
+  },
   plugins: [
     plugin(function ({ addUtilities }) {
       const newUtilities = {

@@ -1,0 +1,36 @@
+---
+import Layout from "../layouts/Layout.astro"
+import Button from "../components/Button.astro"
+---
+
+<Layout
+  title="LA ESCUELA DEL FOGÓN | Contacto"
+  description="Ponte en contacto con nosotros para más información sobre fogones tradicionales"
+>
+  <div class="flex flex-col w-screen min-h-[calc(100dvh-4rem)] px-0">
+    <main class="container mx-auto px-4 py-8 flex flex-col flex-grow">
+      {/* Enlace fijo en la parte superior */}
+      <a href="/" class="inline-block mb-8 text-sm uppercase tracking-wider hover:underline">
+        ← Volver al inicio
+      </a>
+
+      {/* Contenido centrado verticalmente */}
+      <div class="flex-grow flex items-center justify-center">
+        <div class="max-w-xl text-center">
+          <header class="mb-10">
+            <h1 class="font-xanh text-4xl mb-6">Contacto</h1>
+          </header>
+
+          <div class="mb-12">
+            <p class="mb-8">
+              Para cualquier consulta o información adicional sobre nuestros proyectos, no dudes en ponerte en contacto
+              con nosotros.
+            </p>
+
+            <Button href="mailto:laescueladelfogon@gmail.com" target="_blank">✉ Enviar correo</Button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</Layout>

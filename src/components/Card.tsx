@@ -1,9 +1,6 @@
-"use client"
-
 import type React from "react"
 
 import { useState } from "react"
-import Link from "next/link"
 import ComingSoonModal from "./ComingSoonModal"
 
 export interface CardProps {
@@ -120,7 +117,7 @@ export default function Card({
           {cardContent}
         </div>
       ) : (
-        <Link
+        <a
           href={slug}
           className="snap-start overflow-hidden
           relative 
@@ -129,7 +126,7 @@ export default function Card({
           cursor-pointer"
         >
           {cardContent}
-        </Link>
+        </a>
       )}
 
       {/* Modal simplificado sin animaciones */}
